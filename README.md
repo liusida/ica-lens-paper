@@ -14,6 +14,8 @@
 
 
 <p align="center">
+  <a href="#news">News</a> ·
+  <a href="#key-findings">Findings</a> ·
   <a href="#quickstart"><strong>Quickstart</strong></a> ·
   <a href="https://liusida.github.io/ica-lens-paper/">Project page</a> ·
   <a href="https://arxiv.org/abs/2606.11722">Paper</a> ·
@@ -24,7 +26,6 @@
   <a href="#citation">Cite</a>
 </p>
 
-
 **ICA Lens** uses independent component analysis (ICA) to find interpretable
 directions in the residual stream of a language model. You can inspect which
 tokens activate a direction, steer generation along it, or fit a lens on your
@@ -32,14 +33,33 @@ own data without training a sparse autoencoder (SAE).
 
 [![GPT-2 layer 0 activations projected onto a random direction and an ICA direction. The ICA projection separates a small group of related tokens in its right tail.](https://raw.githubusercontent.com/liusida/ica-lens-paper/gh-pages/assets/v2/non-gaussian-intuition.png)](https://liusida.github.io/ica-lens-paper/)
 
-**What does ICA find?** At GPT-2 layer 0, tokens from *either*, *neither*,
-*both*, and *between* stand out in one tail of the ICA projection. Along the
-random direction, they blend in with the rest of the vocabulary.
+## Key findings
+
+**Non-Gaussianity can guide feature discovery.** Sparse autoencoders learn
+to reconstruct activations with a small set of active features. We found a
+statistical signature in the directions they learn. Across GPT-2 Small,
+Gemma 2 2B, and Qwen3.5 9B Base, projecting residual-stream activations onto
+SAE decoder directions produced much heavier tails than projecting onto
+random directions or principal components. Most tokens clustered near the
+center, while tokens sharing a pattern often stood out in one tail.
+
+**ICA Lens searches for this signature directly.** It whitens the activations
+so every direction has unit variance. It then uses FastICA to search for
+directions whose scores depart from a Gaussian distribution. This lets us
+discover features without labels or a separately trained sparse dictionary.
+
+## News
+
+- **Dec 2026** · Our [ICA Lens paper](https://arxiv.org/abs/2606.11722) was accepted at **ICLR 2027**!
+- **Nov 2026** · [Neuronpedia launched ICA Lens](https://www.neuronpedia.org/blog/neurons-ica) for **six models**, from GPT-2 Small to Qwen3.6 27B. [Explore the features](#explore-on-neuronpedia) in your browser.
+- **Nov 2026** · How does Qwen represent *叔叔* and *舅舅* when English uses *uncle* for both? [lmxxf](https://github.com/liusida/ica-lens-paper/issues/4) used ICA Lens across all 64 layers of Qwen3.8-27B to study [cross-lingual kinship terms](https://github.com/lmxxf/grocery-haven/tree/master/icalens-v3-exp1-kinship-20261116) and [chain-of-thought trajectories](https://github.com/lmxxf/grocery-haven/tree/master/icalens-v3-exp2-cot-navigation-20261117).
+- **Oct 2026** · [Forensic Reserve](https://arxiv.org/abs/2610.08639) applies ICA to **image forgery detection**. Its Forensic Lens identifies directions that distinguish real from generated images and uses them to guide adapter training.
+- **Jun 2026** · We released the [first preprint](https://arxiv.org/abs/2606.11722v1) introducing ICA Lens.
 
 ## Explore on Neuronpedia
 
-[ICA Lens is live on Neuronpedia](https://www.neuronpedia.org/icalens) across
-six models. Open any example below to see the text that activates a component.
+[Browse all ICA Lens features](https://www.neuronpedia.org/icalens) or open an
+example below to see which passages activate a component.
 Where live inference is available, you can also test your own prompts or steer the model.
 
 | Model           | Layers available | Example feature                                              | Live inference |
@@ -145,11 +165,14 @@ print("Steered:", steered)
 ICA Lens runs FastICA in PyTorch. It can capture one layer at a time and fit
 in blocks to limit memory use. It does not require SciPy or scikit-learn.
 
-In our [benchmarks](https://liusida.github.io/ica-lens-paper/), full-width
-lenses used **7–43× less parameter memory** than the matched SAEs.
-Fitting one layer on a single NVIDIA GB10 took **under a minute** for GPT-2
-Small, **5.5 minutes** for Gemma 2 2B, and **12–13 minutes** for Qwen3.5 9B Base
-with one million activations and 50 FastICA iterations.
+Our [fitting benchmarks](https://liusida.github.io/ica-lens-paper/) used one
+million activations per layer, 50 FastICA iterations, and one NVIDIA GB10.
+
+| Model           | Full-width fit time per layer |
+| --------------- | ----------------------------: |
+| GPT-2 Small     |                       < 1 min |
+| Gemma 2 2B      |                       5.5 min |
+| Qwen3.5 9B Base |                     12–13 min |
 
 Start with a small CLI run to check the workflow on GPT-2. The reduced token
 budget and iteration count are for this demo.
@@ -241,9 +264,9 @@ and [issue #4](https://github.com/liusida/ica-lens-paper/issues/4) for reproduct
 
 ## Citation
 
-[**ICA Lens: Non-Gaussianity Reveals Interpretable Directions in Language Models**](https://arxiv.org/abs/2606.11722)  
+[**ICA Lens: Non-Gaussianity Reveals Interpretable Directions in Language Models**](https://arxiv.org/abs/2606.11722)  -- **ICLR 2027**
 [Sida Liu](https://liusida.com/)<sup>\*</sup>, [Feijiang Han](https://feijianghan.com/)<sup>\*</sup>
-**ICLR 2027** 
+
 
 ```bibtex
 @inproceedings{liu2027icalens,
