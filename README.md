@@ -242,13 +242,13 @@ and [issue #4](https://github.com/liusida/ica-lens-paper/issues/4) for reproduct
 ## Citation
 
 [**ICA Lens: Non-Gaussianity Reveals Interpretable Directions in Language Models**](https://arxiv.org/abs/2606.11722)  
-[Sida Liu](https://liusida.com/)<sup>\*</sup>, [Feijiang Han](https://feijianghan.com/)<sup>\*</sup>, Sarah Wiegreffe, and Furong Huang  
-**ICLR 2027** · <sup>\*</sup>Equal contribution
+[Sida Liu](https://liusida.com/)<sup>\*</sup>, [Feijiang Han](https://feijianghan.com/)<sup>\*</sup>
+**ICLR 2027** 
 
 ```bibtex
 @inproceedings{liu2027icalens,
   title     = {{ICA Lens}: Non-Gaussianity Reveals Interpretable Directions in Language Models},
-  author    = {Liu, Sida and Han, Feijiang and Wiegreffe, Sarah and Huang, Furong},
+  author    = {Liu, Sida and Han, Feijiang},
   booktitle = {International Conference on Learning Representations},
   year      = {2027},
   url       = {https://arxiv.org/abs/2606.11722}
